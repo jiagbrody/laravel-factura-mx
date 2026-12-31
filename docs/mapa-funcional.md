@@ -1,6 +1,6 @@
 # Mapa funcional — laravel-factura-mx
 
-> Todo lo que hace el paquete y con qué método se usa. CFDI 4.0 · PAC Finkok · v2.
+> Todo lo que hace el paquete y con qué método se usa. CFDI 4.0 · PAC Finkok · v3.
 > Punto de entrada: facade `JiagBrody\LaravelFacturaMx\Facades\LaravelFacturaMx`.
 
 ## El ciclo de vida de una factura
