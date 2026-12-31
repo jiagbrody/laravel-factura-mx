@@ -8,5 +8,9 @@ phpstan.neon
 testbench.yaml
 vendor
 node_modules
-CLAUDE.md
 
+# Claude Code (contexto local, respaldado fuera del proyecto)
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+.mcp.json

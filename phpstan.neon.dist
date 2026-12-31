@@ -10,3 +10,11 @@ parameters:
     tmpDir: build/phpstan
     checkOctaneCompatibility: true
     checkModelProperties: true
+    ignoreErrors:
+        # Falso positivo: larastan resuelve "el directorio config" contra la app
+        # anfitriona, y este es el config de un PAQUETE. Las llamadas a env()
+        # estan dentro del propio archivo de configuracion, que es exactamente
+        # donde deben ir; no se rompen con "php artisan config:cache".
+        -
+            identifier: larastan.noEnvCallsOutsideOfConfig
+            path: config/jiagbrody-laravel-factura-mx.php
