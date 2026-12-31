@@ -2,6 +2,15 @@
 
 All notable changes to `laravel-factura-mx` will be documented in this file.
 
+## Sin publicar
+
+### Corregido
+
+- El PDF de una factura timbrada fallaba con `Class "QrCode" not found` en toda instalación sin
+  `simplesoftwareio/simple-qrcode`. Con la configuración por default, el PAC timbraba pero no se guardaba
+  nada y la factura quedaba en borrador. Si te pasó, vuelve a timbrarla: se recupera el timbre original, sin
+  duplicar.
+
 ## v3.1.0 - 2026-12-31
 
 No requiere cambios de código. Revisa la nota de «Seguridad» si tu aplicación cancela facturas.
