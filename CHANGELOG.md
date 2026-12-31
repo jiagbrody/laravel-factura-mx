@@ -2,7 +2,9 @@
 
 All notable changes to `laravel-factura-mx` will be documented in this file.
 
-## Sin publicar
+## v3.1.1 - 2026-12-31
+
+No requiere cambios al actualizar.
 
 ### Corregido
 
