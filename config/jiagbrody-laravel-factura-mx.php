@@ -162,10 +162,14 @@ return [
      | readableText, qrCode) y apunta esta clave a tu vista
      | (p. ej. 'pdf.mi-factura').
      |
+     | "pdf_logo_path": ruta absoluta en disco del logo para la vista default
+     | (p. ej. storage_path('app/logo.png')). Con null, el PDF sale sin logo.
+     |
      */
     'persist_stamp_result' => true,
     'generate_pdf_on_stamp' => true,
     'pdf_invoice_view' => 'jiagbrody-laravel-factura-mx::pdf.invoices.invoice_ingreso',
+    'pdf_logo_path' => null,
 
     /*
      |--------------------------------------------------------------------------

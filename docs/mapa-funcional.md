@@ -118,6 +118,7 @@ estatus hasta ver «Cancelado».
   - Vista Blade configurable (`pdf_invoice_view`; para personalizar: copia la default con otro
     nombre y apunta el config a ella) con **QR oficial de verificación del SAT**, cantidad con
     letra y datos del timbre
+  - Logo del emisor opcional (`pdf_logo_path`)
   - Generación automática al timbrar desactivable (`generate_pdf_on_stamp`)
   - Disco/carpeta por config (`filesystem_disk` — default privado, los CFDI llevan datos personales)
 

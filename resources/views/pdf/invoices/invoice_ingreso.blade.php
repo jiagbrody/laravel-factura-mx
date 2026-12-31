@@ -175,7 +175,10 @@
 @endif
 <div class="">
     <div class="width-4" style="position:absolute;">
-        <img src="{{ asset('storage/layout/logo-cmq-color.svg') }}" class="logo" alt="Logo Hospital CMQ">
+        @php($logoPath = config('jiagbrody-laravel-factura-mx.pdf_logo_path'))
+        @if($logoPath && is_file($logoPath))
+            <img src="data:{{ mime_content_type($logoPath) }};base64,{{ base64_encode(file_get_contents($logoPath)) }}" class="logo" alt="Logo">
+        @endif
     </div>
     <div class="width-8 ml-40">
         <div class="width-12 strong bg-light border text-center">
