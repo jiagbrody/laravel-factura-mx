@@ -9,6 +9,20 @@ testbench.yaml
 vendor
 node_modules
 
+# Accesos y certificados: nunca se versionan, ni los de prueba
+.env
+.env.*
+!.env.example
+*.cer
+*.key
+*.pem
+*.pfx
+*.p12
+
+# Lo que cada quien pone para probar: CSD del SAT, accesos del PAC y archivos generados
+/workbench/private/*
+!/workbench/private/README.md
+
 # Claude Code (contexto local, respaldado fuera del proyecto)
 CLAUDE.md
 CLAUDE.local.md
