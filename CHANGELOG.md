@@ -2,13 +2,16 @@
 
 All notable changes to `laravel-factura-mx` will be documented in this file.
 
-## Sin publicar
+## v3.1.0 - 2026-12-31
+
+No requiere cambios de código. Revisa la nota de «Seguridad» si tu aplicación cancela facturas.
 
 ### Seguridad
 
 - El acuse de cancelación se guarda en el disco de `filesystem_disk` (`local` por default), igual que el
   XML timbrado. Antes iba siempre al disco `public`, aunque configuraras otro. Los acuses anteriores se
-  siguen leyendo, pero no se mueven solos. Con `filesystem_disk` en un disco privado, muévelos una vez:
+  siguen leyendo, pero no se mueven solos. Si tu código busca los acuses nuevos en `public`, usa el disco
+  que indica el campo `storage` del documento. Con `filesystem_disk` en un disco privado, muévelos una vez:
 
   ```php
   $disk = config('jiagbrody-laravel-factura-mx.filesystem_disk');
