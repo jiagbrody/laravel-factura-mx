@@ -24,8 +24,8 @@ La documentación está en español porque es el idioma natural de los tecnicism
 
 ## Requisitos
 
-- PHP ^8.2 con `ext-soap` y `ext-intl`
-- Laravel (el paquete se desarrolla con Orchestra Testbench)
+- PHP ^8.3 con `ext-soap` y `ext-intl`
+- Laravel ^12 o ^13 (el paquete se desarrolla con Orchestra Testbench)
 - Una cuenta con el PAC ([Finkok](https://www.finkok.com)) — demo o producción
 - El CSD del emisor (`.cer`, `.key` y contraseña) emitido por el SAT
 
