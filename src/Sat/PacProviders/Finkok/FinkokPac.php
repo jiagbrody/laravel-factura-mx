@@ -8,7 +8,6 @@ use JiagBrody\LaravelFacturaMx\Enums\InvoiceCfdiCancelTypeEnum;
 use JiagBrody\LaravelFacturaMx\Models\Invoice;
 use JiagBrody\LaravelFacturaMx\Models\InvoiceCompany;
 use JiagBrody\LaravelFacturaMx\Sat\InvoiceCompanyHelper;
-use JiagBrody\LaravelFacturaMx\Sat\PacProviders\Finkok\ExampleData\FinkokTestDataResponse;
 use JiagBrody\LaravelFacturaMx\Sat\PacProviders\PacCancelResponse;
 use JiagBrody\LaravelFacturaMx\Sat\PacProviders\PacRecoveryCfdiXmlResponse;
 use JiagBrody\LaravelFacturaMx\Sat\PacProviders\PacSoapCallerInterface;
@@ -96,11 +95,6 @@ class FinkokPac implements ProviderPacInterface
     public function setTotal(float|string $total): void
     {
         $this->total = is_float($total) ? number_format($total, 2, '.', '') : $total;
-    }
-
-    public function getStampTestData(): FinkokTestDataResponse
-    {
-        return new FinkokTestDataResponse;
     }
 
     /**

@@ -8,6 +8,13 @@ All notable changes to `laravel-factura-mx` will be documented in this file.
 
 - `phpcfdi/cfdi-to-json` sube de `^0.3.4` a `^0.4`. El formato del CFDI convertido no cambia; queda
   fijado con pruebas nuevas.
+- El PDF ya no busca un logo con nombre fijo en `storage/layout/`. El logo se declara en la nueva clave
+  `pdf_logo_path`; sin ella, el PDF sale sin logo.
+
+### Eliminado
+
+- `FinkokPac::getStampTestData()` y las clases de `Finkok\ExampleData`: el paquete no las usaba y
+  `getResponse()` fallaba siempre.
 
 ### Interno
 
