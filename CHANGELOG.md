@@ -27,6 +27,10 @@ All notable changes to `laravel-factura-mx` will be documented in this file.
 
 - `composer test` fallaba con PHPUnit 12: `phpunit.xml.dist` declaraba reportes de cobertura sin
   driver instalado. Los reportes se piden ahora por CLI.
+- Totales con un centavo de diferencia en ingresos y egresos desde PHP 8.4 (rechazo CFDI40111 del
+  PAC) cuando una suma caía exactamente en medio centavo: 199.645 daba 199.64 en vez de 199.65.
+  **Nota:** el origen está en `eclipxe/cfdiutils` (presente en 3.0.4) y ya se reportó a su autor;
+  `SumasConceptosSinResiduo` es una solución temporal que se retirará cuando la librería lo corrija.
 
 ### Eliminado
 

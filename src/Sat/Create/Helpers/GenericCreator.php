@@ -7,6 +7,7 @@ namespace JiagBrody\LaravelFacturaMx\Sat\Create\Helpers;
 use JiagBrody\LaravelFacturaMx\Exceptions\CfdiPreValidationException;
 use JiagBrody\LaravelFacturaMx\Models\InvoiceCompany;
 use JiagBrody\LaravelFacturaMx\Sat\CfdiHelperAbstract;
+use JiagBrody\LaravelFacturaMx\Sat\Create\SumasConceptosSinResiduo;
 use JiagBrody\LaravelFacturaMx\Sat\InvoiceCompanyHelper;
 
 class GenericCreator extends CfdiHelperAbstract
@@ -30,7 +31,9 @@ class GenericCreator extends CfdiHelperAbstract
      */
     public function build(?bool $validate = null): CreateBuild
     {
-        $this->creatorCfdi->addSumasConceptos(null, 2);
+        // Temporal: evita un defecto de redondeo de cfdiutils ya reportado a su
+        // autor. Ver la nota de SumasConceptosSinResiduo para saber cuando quitarlo.
+        $this->creatorCfdi->addSumasConceptos(new SumasConceptosSinResiduo($this->creatorCfdi->comprobante()), 2);
         $this->creatorCfdi->moveSatDefinitionsToComprobante();
         $this->creatorCfdi->addSello($this->credential->privateKey()->pem(), $this->credential->privateKey()->passPhrase());
 
