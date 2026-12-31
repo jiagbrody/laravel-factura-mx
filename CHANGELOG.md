@@ -16,7 +16,8 @@ All notable changes to `laravel-factura-mx` will be documented in this file.
 
 ### Añadido
 
-- Matriz de CI por versión de Laravel: 4 jobs (PHP 8.3/8.4 × Laravel 12/13) con el mapeo a
+- Soporte verificado para PHP 8.5, con Laravel 12 y 13.
+- Matriz de CI por versión de Laravel: 6 jobs (PHP 8.3/8.4/8.5 × Laravel 12/13) con el mapeo a
   testbench 10/11. Antes solo se probaba una versión de Laravel, la que resolviera composer.
 - `.gitattributes` normaliza los finales de línea a LF en el working tree, para que `composer format`
   deje de marcar ~120 archivos como modificados sin cambio real de contenido.

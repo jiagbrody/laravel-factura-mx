@@ -13,9 +13,9 @@ jobs:
       # las demas tambien, para distinguir "rompio Laravel 13" de "rompio todo".
       fail-fast: false
       matrix:
-        # 8.3 es el minimo declarado en composer.json; 8.4 es el entorno de
-        # desarrollo real. Laravel 13 exige PHP >= 8.3, por eso 8.2 quedo fuera.
-        php: [ '8.3', '8.4' ]
+        # 8.3 es el minimo declarado en composer.json; 8.5 es la version mas
+        # reciente soportada. Laravel 13 exige PHP >= 8.3, por eso 8.2 quedo fuera.
+        php: [ '8.3', '8.4', '8.5' ]
         laravel: [ '12.*', '13.*' ]
         include:
           - laravel: '12.*'
