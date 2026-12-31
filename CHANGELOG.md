@@ -43,6 +43,8 @@ All notable changes to `laravel-factura-mx` will be documented in this file.
 - Los tests de sellado usan el CSD de pruebas que cada quien descarga del SAT, sin depender del nombre
   de los archivos; los pasos están en el README. El test de creación de un ingreso, que se saltaba y
   había quedado obsoleto, se reescribió con la API actual y comprueba sello y totales.
+- Pruebas de ingreso, egreso y complemento de pago que sellan y validan cada CFDI, con datos ficticios. En
+  CI corren en un job aparte que descarga el CSD de pruebas del SAT.
 - Nueva carpeta `workbench/private/`, ignorada por git, para el CSD de pruebas y los accesos del PAC de
   cada quien. `.gitignore` excluye además `.env` y los archivos de certificados y llaves.
 
