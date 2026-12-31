@@ -178,7 +178,7 @@ Todas heredan de `FacturaMxException` (un solo `catch` cubre el paquete). Nunca 
 | `pac_soap_timeout_seconds` | Timeout de cada llamada SOAP |
 | `sat_files_path` | CSD de los emisores (carpeta NO pública) |
 | `sat_local_resource_path` | XSD/XSLT del SAT (se descargan solos la primera vez) |
-| `filesystem_disk` · `invoices_files_path` | Destino de XML/PDF (default privado) |
+| `filesystem_disk` · `invoices_files_path` | Destino de XML/PDF (default privado). El acuse de cancelación usa el mismo disco |
 | `table_names` | Prefijo de tablas — configurable solo antes de migrar |
 | `sqlite-sat-catalogs` | Ruta de la base SQLite de catálogos |
 

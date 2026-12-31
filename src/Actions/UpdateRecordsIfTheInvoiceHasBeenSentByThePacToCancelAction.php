@@ -37,7 +37,7 @@ class UpdateRecordsIfTheInvoiceHasBeenSentByThePacToCancelAction
                 filePath: 'files/acuses',
                 mimeType: InvoiceDocumentTypeEnum::XML_FILE->getMimeType(),
                 extension: InvoiceDocumentTypeEnum::XML_FILE->getExtension(),
-                storage: 'public',
+                storage: (string) config('jiagbrody-laravel-factura-mx.filesystem_disk', 'local'),
                 fileContent: $xmlFile,
             );
         });

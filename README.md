@@ -62,7 +62,7 @@ FACTURA_MX_FINKOK_PASSWORD=tu_password_finkok
 | `sat_files_path` | Carpeta (NO pública) con los CSD de los emisores. Cada emisor se registra en la tabla `invoice_companies` con las rutas de su `.cer`/`.key`. |
 | `sat_local_resource_path` | Copia local de los XSD/XSLT del SAT. Se descargan automáticamente la primera vez que se validan/sellan comprobantes. |
 | `sqlite-sat-catalogs` | Ruta de la base SQLite con los catálogos oficiales del SAT 4.0 (régimen fiscal, usos, formas de pago, monedas…). |
-| `filesystem_disk` / `invoices_files_path` | Dónde se guardan XML/PDF. Default: disco privado `local` — los CFDI contienen datos personales. |
+| `filesystem_disk` / `invoices_files_path` | Dónde se guardan XML/PDF; el acuse de cancelación usa el mismo disco. Default: disco privado `local` — los CFDI contienen datos personales. |
 | `pre_validate_cfdi` | Valida el CFDI localmente al construirlo (default `true`). |
 | `stamp_draft_max_age_hours` | Bloquea el envío de borradores con `Fecha` más vieja que N horas (default `71`; el SAT rechaza a las 72). |
 | `persist_stamp_result` | Si `true` (default), `build()` persiste todo al timbrar. Ponlo en `false` si tu app tiene su propia orquestación de persistencia. |

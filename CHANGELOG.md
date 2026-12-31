@@ -4,6 +4,26 @@ All notable changes to `laravel-factura-mx` will be documented in this file.
 
 ## Sin publicar
 
+### Seguridad
+
+- El acuse de cancelación se guarda en el disco de `filesystem_disk` (`local` por default), igual que el
+  XML timbrado. Antes iba siempre al disco `public`, aunque configuraras otro. Los acuses anteriores se
+  siguen leyendo, pero no se mueven solos. Con `filesystem_disk` en un disco privado, muévelos una vez:
+
+  ```php
+  $disk = config('jiagbrody-laravel-factura-mx.filesystem_disk');
+
+  InvoiceDocument::where('storage', 'public')->where('file_path', 'files/acuses')
+      ->eachById(function (InvoiceDocument $document) use ($disk) {
+          $content = Storage::disk('public')->get($document->file);
+
+          if ($content !== null && Storage::disk($disk)->put($document->file, $content)) {
+              $document->update(['storage' => $disk]);
+              Storage::disk('public')->delete($document->file);
+          }
+      });
+  ```
+
 ### Cambiado
 
 - `phpcfdi/cfdi-to-json` sube de `^0.3.4` a `^0.4`. El formato del CFDI convertido no cambia; queda
