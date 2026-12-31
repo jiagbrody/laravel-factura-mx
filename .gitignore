@@ -19,6 +19,10 @@ node_modules
 *.pfx
 *.p12
 
+# Lo que cada quien pone para probar: CSD del SAT, accesos del PAC y archivos generados
+/workbench/private/*
+!/workbench/private/README.md
+
 # Claude Code (contexto local, respaldado fuera del proyecto)
 CLAUDE.md
 CLAUDE.local.md

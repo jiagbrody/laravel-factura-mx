@@ -16,7 +16,8 @@ All notable changes to `laravel-factura-mx` will be documented in this file.
 - Los tests de sellado usan el CSD de pruebas que cada quien descarga del SAT, sin depender del nombre
   de los archivos; los pasos están en el README. El test de creación de un ingreso, que se saltaba y
   había quedado obsoleto, se reescribió con la API actual y comprueba sello y totales.
-- `.gitignore` excluye `.env` y los archivos de certificados y llaves.
+- Nueva carpeta `workbench/private/`, ignorada por git, para el CSD de pruebas y los accesos del PAC de
+  cada quien. `.gitignore` excluye además `.env` y los archivos de certificados y llaves.
 
 ## v3.0.0 - 2026-12-31
 

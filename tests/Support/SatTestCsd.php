@@ -10,7 +10,7 @@ use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 
 /**
- * Localiza el CSD de pruebas del SAT que cada quien descarga (ver "Testing" en el README).
+ * Localiza el CSD de pruebas del SAT que cada quien descarga (ver workbench/private/README.md).
  *
  * No depende de nombres de archivo ni de carpetas: el SAT los cambia en cada renovacion. Busca
  * en todo "sat_files_path" y, si hay varios, usa el de vencimiento mas lejano.

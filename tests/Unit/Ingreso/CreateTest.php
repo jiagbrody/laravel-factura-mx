@@ -22,7 +22,7 @@ it('crea, sella y guarda el borrador de un ingreso con IVA e impuesto local', fu
     $voucher = (new LaravelFacturaMx)->create()->ingreso()->custom($company);
 
     $atributos = new ComprobanteAtributos;
-    $atributos->setSerie('PATIENT');
+    $atributos->setSerie('A');
     $atributos->setFolio('2');
     $atributos->setFormaPago('01');
     $atributos->setMetodoPago('PUE');
@@ -48,11 +48,11 @@ it('crea, sella y guarda el borrador de un ingreso con IVA e impuesto local', fu
     $traslado->setImporte(160);
 
     $concepto = new ConceptoAtributos;
-    $concepto->setClaveProdServ('85121808');
-    $concepto->setNoIdentificacion('ES-1');
+    $concepto->setClaveProdServ('81111500');
+    $concepto->setNoIdentificacion('SERV-001');
     $concepto->setCantidad(2);
     $concepto->setClaveUnidad('E48');
-    $concepto->setDescripcion('RX ABDOMEN 1 POS.');
+    $concepto->setDescripcion('SERVICIO DE EJEMPLO');
     $concepto->setValorUnitario(500);
     $concepto->setImporte(1000);
     $concepto->setObjetoImp('02');
@@ -78,6 +78,6 @@ it('crea, sella y guarda el borrador de un ingreso con IVA e impuesto local', fu
     expect($invoice->exists)->toBeTrue()
         ->and($invoice->invoice_company_id)->toBe($company->id)
         ->and($invoice->invoice_status_id)->toBe(InvoiceStatusEnum::DRAFT->value)
-        ->and($invoice->serie)->toBe('PATIENT')
+        ->and($invoice->serie)->toBe('A')
         ->and($invoice->folio)->toBe('2');
 })->skip(fn (): bool => ! satTestCsdFilesExist(), SAT_TEST_CSD_MISSING);
