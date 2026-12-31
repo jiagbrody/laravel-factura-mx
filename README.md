@@ -184,7 +184,7 @@ Git ignora todo lo que pongas en [`workbench/private/`](workbench/private/README
 
 ## Changelog / Contributing / Security
 
-Ver [CHANGELOG](CHANGELOG.md), [CONTRIBUTING](CONTRIBUTING.md) y la [política de seguridad](../../security/policy).
+Ver [CHANGELOG](CHANGELOG.md), [CONTRIBUTING](CONTRIBUTING.md) (incluye las reglas de versiones) y la [política de seguridad](../../security/policy).
 
 ## Créditos y licencia
 
