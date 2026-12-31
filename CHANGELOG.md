@@ -2,6 +2,48 @@
 
 All notable changes to `laravel-factura-mx` will be documented in this file.
 
+## Sin publicar
+
+### Cambiado — con ruptura
+
+- **Requisitos mínimos: PHP ^8.3 y Laravel ^12 | ^13.** Antes: PHP ^8.2 sin restricción explícita
+  de Laravel. Laravel 11 sale del soporte por fin de su ventana de seguridad; PHP 8.2 sale porque
+  Laravel 13 exige PHP >= 8.3 y `pest-plugin-laravel` solo soporta Laravel 13 desde su v4, que a su
+  vez pide PHP ^8.3. No hay forma de probar Laravel 13 en PHP 8.2.
+- `illuminate/support` (`^12.0|^13.0`) se declara explícitamente en `require`. La restricción de
+  Laravel ya no queda implícita a través de `spatie/laravel-package-tools`.
+- `minimum-stability` pasa de `dev` a `stable`.
+
+### Añadido
+
+- Soporte verificado para PHP 8.5, con Laravel 12 y 13.
+- Matriz de CI por versión de Laravel: 6 jobs (PHP 8.3/8.4/8.5 × Laravel 12/13) con el mapeo a
+  testbench 10/11. Antes solo se probaba una versión de Laravel, la que resolviera composer.
+- `.gitattributes` normaliza los finales de línea a LF en el working tree, para que `composer format`
+  deje de marcar ~120 archivos como modificados sin cambio real de contenido.
+- `docs/` ahora se distribuye dentro del paquete: se quitó su `export-ignore`.
+
+### Corregido
+
+- `composer test` fallaba con PHPUnit 12: `phpunit.xml.dist` declaraba reportes de cobertura sin
+  driver instalado. Los reportes se piden ahora por CLI.
+
+### Eliminado
+
+- `package.json` y `package-lock.json`: dependencias de Vue/Inertia/Pinia huérfanas desde que se
+  quitó el frontend en v2. Ya no quedaba ningún archivo `.vue` en el repositorio y se distribuían
+  dentro del paquete.
+
+### Interno
+
+- Toolchain de desarrollo: testbench 8 → 10|11, Pest 2 → 4, `nunomaduro/larastan` 2 →
+  `larastan/larastan` 3 (PHPStan 1 → 2), collision 7 → 8. `composer audit` sale limpio.
+- Baseline de PHPStan regenerado en formato PHPStan 2: 58 errores / 54 entradas. **No es comparable**
+  con las 42 entradas anteriores (PHPStan 1): las reglas cambiaron y larastan 3 añadió chequeos
+  nuevos, sobre todo de propiedades `readonly` asignadas fuera del constructor.
+- El falso positivo `larastan.noEnvCallsOutsideOfConfig` sobre el config del paquete se documenta en
+  `phpstan.neon.dist` en vez de enterrarse en el baseline.
+
 ## v2.1.0 - 2026-07-14
 
 ### Añadido

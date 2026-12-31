@@ -1,211 +1,325 @@
 parameters:
 	ignoreErrors:
 		-
-			message: "#^Class JiagBrody\\\\LaravelFacturaMx\\\\Models\\\\InvoiceComplementLocalTax not found\\.$#"
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Actions/UpdateRecordsIfTheInvoiceHasBeenSentByThePacToCancelAction.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: src/Actions/UpdateRecordsWhenStampingRevenueInvoiceAction.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$uuid\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Actions/UpdateRecordsWhenStampingRevenueInvoiceAction.php
+
+		-
+			message: '#^Class JiagBrody\\LaravelFacturaMx\\Models\\InvoiceComplementLocalTax not found\.$#'
+			identifier: class.notFound
 			count: 1
 			path: src/Models/Invoice.php
 
 		-
-			message: "#^Class JiagBrody\\\\LaravelFacturaMx\\\\Models\\\\InvoiceTax not found\\.$#"
+			message: '#^Class JiagBrody\\LaravelFacturaMx\\Models\\InvoiceTax not found\.$#'
+			identifier: class.notFound
 			count: 1
 			path: src/Models/Invoice.php
 
 		-
-			message: "#^Call to an undefined method JiagBrody\\\\LaravelFacturaMx\\\\Models\\\\InvoiceCfdiType\\:\\:hasMany\\(\\)\\.$#"
+			message: '#^Call to an undefined method JiagBrody\\LaravelFacturaMx\\Models\\InvoiceCfdiType\:\:hasMany\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: src/Models/InvoiceCfdiType.php
 
 		-
-			message: "#^Class JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\Cancel\\\\CancelInvoiceBuilder has an uninitialized readonly property \\$cancelResponse\\. Assign it in the constructor\\.$#"
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$uuid\.$#'
+			identifier: property.notFound
 			count: 1
 			path: src/Sat/Cancel/CancelInvoiceBuilder.php
 
 		-
-			message: "#^Class JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\Cancel\\\\CancelInvoiceBuilder has an uninitialized readonly property \\$cancelTypeEnum\\. Assign it in the constructor\\.$#"
+			message: '#^Class JiagBrody\\LaravelFacturaMx\\Sat\\Cancel\\CancelInvoiceBuilder has an uninitialized readonly property \$cancelResponse\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
 			count: 1
 			path: src/Sat/Cancel/CancelInvoiceBuilder.php
 
 		-
-			message: "#^Readonly property JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\Cancel\\\\CancelInvoiceBuilder\\:\\:\\$cancelResponse is assigned outside of the constructor\\.$#"
+			message: '#^Class JiagBrody\\LaravelFacturaMx\\Sat\\Cancel\\CancelInvoiceBuilder has an uninitialized readonly property \$cancelTypeEnum\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
 			count: 1
 			path: src/Sat/Cancel/CancelInvoiceBuilder.php
 
 		-
-			message: "#^Readonly property JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\Cancel\\\\CancelInvoiceBuilder\\:\\:\\$cancelTypeEnum is assigned outside of the constructor\\.$#"
+			message: '#^Readonly property JiagBrody\\LaravelFacturaMx\\Sat\\Cancel\\CancelInvoiceBuilder\:\:\$cancelResponse is assigned outside of the constructor\.$#'
+			identifier: property.readOnlyAssignNotInConstructor
 			count: 1
 			path: src/Sat/Cancel/CancelInvoiceBuilder.php
 
 		-
-			message: "#^Constant JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\Create\\\\ComprobanteRecepcionDePagos\\\\DefineImpuestosDRProperties\\:\\:VALUE_OBJECT_IMP_WITH_TAX is unused\\.$#"
+			message: '#^Readonly property JiagBrody\\LaravelFacturaMx\\Sat\\Cancel\\CancelInvoiceBuilder\:\:\$cancelTypeEnum is assigned outside of the constructor\.$#'
+			identifier: property.readOnlyAssignNotInConstructor
+			count: 1
+			path: src/Sat/Cancel/CancelInvoiceBuilder.php
+
+		-
+			message: '#^Constant JiagBrody\\LaravelFacturaMx\\Sat\\Create\\ComprobanteRecepcionDePagos\\DefineImpuestosDRProperties\:\:VALUE_OBJECT_IMP_WITH_TAX is unused\.$#'
+			identifier: classConstant.unused
 			count: 1
 			path: src/Sat/Create/ComprobanteRecepcionDePagos/DefineImpuestosDRProperties.php
 
 		-
-			message: "#^Binary operation \"\\*\" between float and string results in an error\\.$#"
+			message: '#^Binary operation "\*" between float and string results in an error\.$#'
+			identifier: binaryOp.invalid
 			count: 1
 			path: src/Sat/Create/ComprobanteRecepcionDePagos/PagoCreator.php
 
 		-
-			message: "#^Property JiagBrody\\\\LaravelFacturaMx\\\\Models\\\\Invoice\\:\\:\\$invoice_date \\(Illuminate\\\\Support\\\\Carbon\\|null\\) does not accept string\\.$#"
+			message: '#^Property JiagBrody\\LaravelFacturaMx\\Models\\Invoice\:\:\$invoice_date \(Illuminate\\Support\\Carbon\|null\) does not accept string\.$#'
+			identifier: assign.propertyType
 			count: 1
 			path: src/Sat/Create/Helpers/SaveCreateHelper.php
 
 		-
-			message: "#^Argument of an invalid type JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\InvoiceSatData\\\\CfdiRelacionadosAtributos supplied for foreach, only iterables are supported\\.$#"
+			message: '#^Call to function is_array\(\) with non\-empty\-list\<string\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/Sat/Helper/ConvertNumberToReadableTextHelper.php
+
+		-
+			message: '#^Argument of an invalid type \$this\(JiagBrody\\LaravelFacturaMx\\Sat\\InvoiceSatData\\CfdiRelacionadosAtributos\) supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
 			count: 1
 			path: src/Sat/InvoiceSatData/CfdiRelacionadosAtributos.php
 
 		-
-			message: "#^Argument of an invalid type JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\InvoiceSatData\\\\ComprobanteAtributos supplied for foreach, only iterables are supported\\.$#"
+			message: '#^Argument of an invalid type \$this\(JiagBrody\\LaravelFacturaMx\\Sat\\InvoiceSatData\\ComprobanteAtributos\) supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
 			count: 1
 			path: src/Sat/InvoiceSatData/ComprobanteAtributos.php
 
 		-
-			message: "#^Argument of an invalid type JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\InvoiceSatData\\\\ConceptoAtributos supplied for foreach, only iterables are supported\\.$#"
+			message: '#^Method JiagBrody\\LaravelFacturaMx\\Sat\\InvoiceSatData\\ComprobanteAtributos\:\:getCondicionesDePago\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: src/Sat/InvoiceSatData/ComprobanteAtributos.php
+
+		-
+			message: '#^Argument of an invalid type \$this\(JiagBrody\\LaravelFacturaMx\\Sat\\InvoiceSatData\\ConceptoAtributos\) supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
 			count: 1
 			path: src/Sat/InvoiceSatData/ConceptoAtributos.php
 
 		-
-			message: "#^Argument of an invalid type JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\InvoiceSatData\\\\EmisorAtributos supplied for foreach, only iterables are supported\\.$#"
+			message: '#^Argument of an invalid type \$this\(JiagBrody\\LaravelFacturaMx\\Sat\\InvoiceSatData\\EmisorAtributos\) supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
 			count: 1
 			path: src/Sat/InvoiceSatData/EmisorAtributos.php
 
 		-
-			message: "#^Argument of an invalid type JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\InvoiceSatData\\\\ImpuestoRetenidoAtributos supplied for foreach, only iterables are supported\\.$#"
+			message: '#^Argument of an invalid type \$this\(JiagBrody\\LaravelFacturaMx\\Sat\\InvoiceSatData\\ImpuestoRetenidoAtributos\) supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
 			count: 1
 			path: src/Sat/InvoiceSatData/ImpuestoRetenidoAtributos.php
 
 		-
-			message: "#^Argument of an invalid type JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\InvoiceSatData\\\\ImpuestoTrasladoAtributos supplied for foreach, only iterables are supported\\.$#"
+			message: '#^Argument of an invalid type \$this\(JiagBrody\\LaravelFacturaMx\\Sat\\InvoiceSatData\\ImpuestoTrasladoAtributos\) supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
 			count: 1
 			path: src/Sat/InvoiceSatData/ImpuestoTrasladoAtributos.php
 
 		-
-			message: "#^Argument of an invalid type JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\InvoiceSatData\\\\ReceptorAtributos supplied for foreach, only iterables are supported\\.$#"
+			message: '#^Argument of an invalid type \$this\(JiagBrody\\LaravelFacturaMx\\Sat\\InvoiceSatData\\ReceptorAtributos\) supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
 			count: 1
 			path: src/Sat/InvoiceSatData/ReceptorAtributos.php
 
 		-
-			message: "#^Argument of an invalid type JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\InvoiceSatData\\\\RetencionesLocalesAtributos supplied for foreach, only iterables are supported\\.$#"
+			message: '#^Argument of an invalid type \$this\(JiagBrody\\LaravelFacturaMx\\Sat\\InvoiceSatData\\RetencionesLocalesAtributos\) supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
 			count: 1
 			path: src/Sat/InvoiceSatData/RetencionesLocalesAtributos.php
 
 		-
-			message: "#^Argument of an invalid type JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\InvoiceSatData\\\\TrasladosLocalesAtributos supplied for foreach, only iterables are supported\\.$#"
+			message: '#^Argument of an invalid type \$this\(JiagBrody\\LaravelFacturaMx\\Sat\\InvoiceSatData\\TrasladosLocalesAtributos\) supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
 			count: 1
 			path: src/Sat/InvoiceSatData/TrasladosLocalesAtributos.php
 
 		-
-			message: "#^Call to an undefined method JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\PacProviders\\\\PacStampResponse\\:\\:setFullResponse\\(\\)\\.$#"
+			message: '#^Call to an undefined method JiagBrody\\LaravelFacturaMx\\Sat\\PacProviders\\PacStampResponse\:\:setFullResponse\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: src/Sat/PacProviders/Finkok/ExampleData/FinkokTestDataResponse.php
 
 		-
-			message: "#^Cannot instantiate class JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\PacProviders\\\\PacStampResponse via private constructor JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\PacProviders\\\\PacStampResponse\\:\\:__construct\\(\\)\\.$#"
+			message: '#^Cannot instantiate class JiagBrody\\LaravelFacturaMx\\Sat\\PacProviders\\PacStampResponse via private constructor JiagBrody\\LaravelFacturaMx\\Sat\\PacProviders\\PacStampResponse\:\:__construct\(\)\.$#'
+			identifier: new.privateConstructor
 			count: 1
 			path: src/Sat/PacProviders/Finkok/ExampleData/FinkokTestDataResponse.php
 
 		-
-			message: "#^Class JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\PacProviders\\\\PacStampResponse constructor invoked with 0 parameters, 7 required\\.$#"
+			message: '#^Class JiagBrody\\LaravelFacturaMx\\Sat\\PacProviders\\PacStampResponse constructor invoked with 0 parameters, 7 required\.$#'
+			identifier: arguments.count
 			count: 1
 			path: src/Sat/PacProviders/Finkok/ExampleData/FinkokTestDataResponse.php
 
 		-
-			message: "#^Class JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\PacProviders\\\\Finkok\\\\ExampleData\\\\FinkokTestDataSuccess has an uninitialized readonly property \\$CodEstatus\\. Assign it in the constructor\\.$#"
+			message: '#^Class JiagBrody\\LaravelFacturaMx\\Sat\\PacProviders\\Finkok\\ExampleData\\FinkokTestDataSuccess has an uninitialized readonly property \$CodEstatus\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
 			count: 1
 			path: src/Sat/PacProviders/Finkok/ExampleData/FinkokTestDataSuccess.php
 
 		-
-			message: "#^Class JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\PacProviders\\\\Finkok\\\\ExampleData\\\\FinkokTestDataSuccess has an uninitialized readonly property \\$Fecha\\. Assign it in the constructor\\.$#"
+			message: '#^Class JiagBrody\\LaravelFacturaMx\\Sat\\PacProviders\\Finkok\\ExampleData\\FinkokTestDataSuccess has an uninitialized readonly property \$Fecha\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
 			count: 1
 			path: src/Sat/PacProviders/Finkok/ExampleData/FinkokTestDataSuccess.php
 
 		-
-			message: "#^Class JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\PacProviders\\\\Finkok\\\\ExampleData\\\\FinkokTestDataSuccess has an uninitialized readonly property \\$Incidencias\\. Assign it in the constructor\\.$#"
+			message: '#^Class JiagBrody\\LaravelFacturaMx\\Sat\\PacProviders\\Finkok\\ExampleData\\FinkokTestDataSuccess has an uninitialized readonly property \$Incidencias\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
 			count: 1
 			path: src/Sat/PacProviders/Finkok/ExampleData/FinkokTestDataSuccess.php
 
 		-
-			message: "#^Class JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\PacProviders\\\\Finkok\\\\ExampleData\\\\FinkokTestDataSuccess has an uninitialized readonly property \\$NoCertificadoSAT\\. Assign it in the constructor\\.$#"
+			message: '#^Class JiagBrody\\LaravelFacturaMx\\Sat\\PacProviders\\Finkok\\ExampleData\\FinkokTestDataSuccess has an uninitialized readonly property \$NoCertificadoSAT\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
 			count: 1
 			path: src/Sat/PacProviders/Finkok/ExampleData/FinkokTestDataSuccess.php
 
 		-
-			message: "#^Class JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\PacProviders\\\\Finkok\\\\ExampleData\\\\FinkokTestDataSuccess has an uninitialized readonly property \\$SatSeal\\. Assign it in the constructor\\.$#"
+			message: '#^Class JiagBrody\\LaravelFacturaMx\\Sat\\PacProviders\\Finkok\\ExampleData\\FinkokTestDataSuccess has an uninitialized readonly property \$SatSeal\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
 			count: 1
 			path: src/Sat/PacProviders/Finkok/ExampleData/FinkokTestDataSuccess.php
 
 		-
-			message: "#^Class JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\PacProviders\\\\Finkok\\\\ExampleData\\\\FinkokTestDataSuccess has an uninitialized readonly property \\$UUID\\. Assign it in the constructor\\.$#"
+			message: '#^Class JiagBrody\\LaravelFacturaMx\\Sat\\PacProviders\\Finkok\\ExampleData\\FinkokTestDataSuccess has an uninitialized readonly property \$UUID\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
 			count: 1
 			path: src/Sat/PacProviders/Finkok/ExampleData/FinkokTestDataSuccess.php
 
 		-
-			message: "#^Class JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\PacProviders\\\\Finkok\\\\ExampleData\\\\FinkokTestDataSuccess has an uninitialized readonly property \\$xml\\. Assign it in the constructor\\.$#"
+			message: '#^Class JiagBrody\\LaravelFacturaMx\\Sat\\PacProviders\\Finkok\\ExampleData\\FinkokTestDataSuccess has an uninitialized readonly property \$xml\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
 			count: 1
 			path: src/Sat/PacProviders/Finkok/ExampleData/FinkokTestDataSuccess.php
 
 		-
-			message: "#^Readonly property JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\PacProviders\\\\Finkok\\\\ExampleData\\\\FinkokTestDataSuccess\\:\\:\\$CodEstatus is assigned outside of the constructor\\.$#"
+			message: '#^Readonly property JiagBrody\\LaravelFacturaMx\\Sat\\PacProviders\\Finkok\\ExampleData\\FinkokTestDataSuccess\:\:\$CodEstatus is assigned outside of the constructor\.$#'
+			identifier: property.readOnlyAssignNotInConstructor
 			count: 1
 			path: src/Sat/PacProviders/Finkok/ExampleData/FinkokTestDataSuccess.php
 
 		-
-			message: "#^Readonly property JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\PacProviders\\\\Finkok\\\\ExampleData\\\\FinkokTestDataSuccess\\:\\:\\$Fecha is assigned outside of the constructor\\.$#"
+			message: '#^Readonly property JiagBrody\\LaravelFacturaMx\\Sat\\PacProviders\\Finkok\\ExampleData\\FinkokTestDataSuccess\:\:\$Fecha is assigned outside of the constructor\.$#'
+			identifier: property.readOnlyAssignNotInConstructor
 			count: 1
 			path: src/Sat/PacProviders/Finkok/ExampleData/FinkokTestDataSuccess.php
 
 		-
-			message: "#^Readonly property JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\PacProviders\\\\Finkok\\\\ExampleData\\\\FinkokTestDataSuccess\\:\\:\\$Incidencias is assigned outside of the constructor\\.$#"
+			message: '#^Readonly property JiagBrody\\LaravelFacturaMx\\Sat\\PacProviders\\Finkok\\ExampleData\\FinkokTestDataSuccess\:\:\$Incidencias is assigned outside of the constructor\.$#'
+			identifier: property.readOnlyAssignNotInConstructor
 			count: 1
 			path: src/Sat/PacProviders/Finkok/ExampleData/FinkokTestDataSuccess.php
 
 		-
-			message: "#^Readonly property JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\PacProviders\\\\Finkok\\\\ExampleData\\\\FinkokTestDataSuccess\\:\\:\\$NoCertificadoSAT is assigned outside of the constructor\\.$#"
+			message: '#^Readonly property JiagBrody\\LaravelFacturaMx\\Sat\\PacProviders\\Finkok\\ExampleData\\FinkokTestDataSuccess\:\:\$NoCertificadoSAT is assigned outside of the constructor\.$#'
+			identifier: property.readOnlyAssignNotInConstructor
 			count: 1
 			path: src/Sat/PacProviders/Finkok/ExampleData/FinkokTestDataSuccess.php
 
 		-
-			message: "#^Readonly property JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\PacProviders\\\\Finkok\\\\ExampleData\\\\FinkokTestDataSuccess\\:\\:\\$SatSeal is assigned outside of the constructor\\.$#"
+			message: '#^Readonly property JiagBrody\\LaravelFacturaMx\\Sat\\PacProviders\\Finkok\\ExampleData\\FinkokTestDataSuccess\:\:\$SatSeal is assigned outside of the constructor\.$#'
+			identifier: property.readOnlyAssignNotInConstructor
 			count: 1
 			path: src/Sat/PacProviders/Finkok/ExampleData/FinkokTestDataSuccess.php
 
 		-
-			message: "#^Readonly property JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\PacProviders\\\\Finkok\\\\ExampleData\\\\FinkokTestDataSuccess\\:\\:\\$UUID is assigned outside of the constructor\\.$#"
+			message: '#^Readonly property JiagBrody\\LaravelFacturaMx\\Sat\\PacProviders\\Finkok\\ExampleData\\FinkokTestDataSuccess\:\:\$UUID is assigned outside of the constructor\.$#'
+			identifier: property.readOnlyAssignNotInConstructor
 			count: 1
 			path: src/Sat/PacProviders/Finkok/ExampleData/FinkokTestDataSuccess.php
 
 		-
-			message: "#^Readonly property JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\PacProviders\\\\Finkok\\\\ExampleData\\\\FinkokTestDataSuccess\\:\\:\\$xml is assigned outside of the constructor\\.$#"
+			message: '#^Readonly property JiagBrody\\LaravelFacturaMx\\Sat\\PacProviders\\Finkok\\ExampleData\\FinkokTestDataSuccess\:\:\$xml is assigned outside of the constructor\.$#'
+			identifier: property.readOnlyAssignNotInConstructor
 			count: 1
 			path: src/Sat/PacProviders/Finkok/ExampleData/FinkokTestDataSuccess.php
 
 		-
-			message: "#^Class JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\PacProviders\\\\Finkok\\\\FinkokPac has an uninitialized readonly property \\$invoiceCompanyHelper\\. Assign it in the constructor\\.$#"
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$rfc\.$#'
+			identifier: property.notFound
 			count: 1
 			path: src/Sat/PacProviders/Finkok/FinkokPac.php
 
 		-
-			message: "#^Readonly property JiagBrody\\\\LaravelFacturaMx\\\\Sat\\\\PacProviders\\\\Finkok\\\\FinkokPac\\:\\:\\$invoiceCompanyHelper is assigned outside of the constructor\\.$#"
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$storage\.$#'
+			identifier: property.notFound
 			count: 1
 			path: src/Sat/PacProviders/Finkok/FinkokPac.php
 
 		-
-			message: "#^Class JiagBrody\\\\LaravelFacturaMx\\\\Services\\\\Document\\\\DocumentService has an uninitialized readonly property \\$hasCfdi\\. Assign it in the constructor\\.$#"
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$uuid\.$#'
+			identifier: property.notFound
+			count: 4
+			path: src/Sat/PacProviders/Finkok/FinkokPac.php
+
+		-
+			message: '#^Class JiagBrody\\LaravelFacturaMx\\Sat\\PacProviders\\Finkok\\FinkokPac has an uninitialized readonly property \$invoiceCompanyHelper\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
+			count: 1
+			path: src/Sat/PacProviders/Finkok/FinkokPac.php
+
+		-
+			message: '#^Readonly property JiagBrody\\LaravelFacturaMx\\Sat\\PacProviders\\Finkok\\FinkokPac\:\:\$invoiceCompanyHelper is assigned outside of the constructor\.$#'
+			identifier: property.readOnlyAssignNotInConstructor
+			count: 1
+			path: src/Sat/PacProviders/Finkok/FinkokPac.php
+
+		-
+			message: '#^Call to function property_exists\(\) with \$this\(JiagBrody\\LaravelFacturaMx\\Services\\DataBase\\QueryBuilders\\IncidentesDataQuery\) and ''invoice'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/Services/DataBase/QueryBuilders/IncidentesDataQuery.php
+
+		-
+			message: '#^Call to function property_exists\(\) with \$this\(JiagBrody\\LaravelFacturaMx\\Services\\DataBase\\QueryBuilders\\IngresoDataQuery\) and ''invoice'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/Services/DataBase/QueryBuilders/IngresoDataQuery.php
+
+		-
+			message: '#^Call to function property_exists\(\) with \$this\(JiagBrody\\LaravelFacturaMx\\Services\\DataBase\\QueryBuilders\\RelacionesDataQuery\) and ''invoice'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/Services/DataBase/QueryBuilders/RelacionesDataQuery.php
+
+		-
+			message: '#^Class JiagBrody\\LaravelFacturaMx\\Services\\Document\\DocumentService has an uninitialized readonly property \$hasCfdi\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
 			count: 1
 			path: src/Services/Document/DocumentService.php
 
 		-
-			message: "#^Class JiagBrody\\\\LaravelFacturaMx\\\\Services\\\\Document\\\\DocumentService has an uninitialized readonly property \\$hasCfdiCanceled\\. Assign it in the constructor\\.$#"
+			message: '#^Class JiagBrody\\LaravelFacturaMx\\Services\\Document\\DocumentService has an uninitialized readonly property \$hasCfdiCanceled\. Assign it in the constructor\.$#'
+			identifier: property.uninitializedReadonly
 			count: 1
 			path: src/Services/Document/DocumentService.php
 
 		-
-			message: "#^Readonly property JiagBrody\\\\LaravelFacturaMx\\\\Services\\\\Document\\\\DocumentService\\:\\:\\$hasCfdi is assigned outside of the constructor\\.$#"
+			message: '#^Readonly property JiagBrody\\LaravelFacturaMx\\Services\\Document\\DocumentService\:\:\$hasCfdi is assigned outside of the constructor\.$#'
+			identifier: property.readOnlyAssignNotInConstructor
 			count: 1
 			path: src/Services/Document/DocumentService.php
 
 		-
-			message: "#^Readonly property JiagBrody\\\\LaravelFacturaMx\\\\Services\\\\Document\\\\DocumentService\\:\\:\\$hasCfdiCanceled is assigned outside of the constructor\\.$#"
+			message: '#^Readonly property JiagBrody\\LaravelFacturaMx\\Services\\Document\\DocumentService\:\:\$hasCfdiCanceled is assigned outside of the constructor\.$#'
+			identifier: property.readOnlyAssignNotInConstructor
 			count: 1
 			path: src/Services/Document/DocumentService.php
