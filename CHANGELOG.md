@@ -2,6 +2,18 @@
 
 All notable changes to `laravel-factura-mx` will be documented in this file.
 
+## Sin publicar
+
+### Cambiado
+
+- `phpcfdi/cfdi-to-json` sube de `^0.3.4` a `^0.4`. El formato del CFDI convertido no cambia; queda
+  fijado con pruebas nuevas.
+
+### Interno
+
+- Pest 5 (PHPUnit 13) en PHP 8.4+ con Laravel 13. En PHP 8.3 o Laravel 12 se sigue usando Pest 4,
+  porque Pest 5 no los soporta.
+
 ## v3.0.0 - 2026-12-31
 
 ### Cambiado — con ruptura
