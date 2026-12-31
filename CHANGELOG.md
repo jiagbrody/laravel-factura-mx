@@ -38,6 +38,7 @@ All notable changes to `laravel-factura-mx` will be documented in this file.
 
 ### Interno
 
+- `CONTRIBUTING.md` con las reglas de versiones: qué es API pública y cuándo se publica una versión mayor.
 - Pest 5 (PHPUnit 13) en PHP 8.4+ con Laravel 13. En PHP 8.3 o Laravel 12 se sigue usando Pest 4,
   porque Pest 5 no los soporta.
 - Los tests de sellado usan el CSD de pruebas que cada quien descarga del SAT, sin depender del nombre
