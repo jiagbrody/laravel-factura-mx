@@ -988,7 +988,7 @@
     </div>
     <div class="text-right">
         <img style="margin-top: 15px;"
-             src="data:image/svg+xml;base64,{!! base64_encode(QrCode::size(140)->mergeString('https://www.picng.com/upload/instagram/png_instagram_64241.png')->generate('https://verificacfdi.facturaelectronica.sat.gob.mx/default.aspx?id='.$comprobante['Complemento']['TimbreFiscalDigital']['UUID'].'&re='.$comprobante['Emisor']['Rfc'].'&rr='.$comprobante['Receptor']['Rfc'].'&tt=0000000'.$comprobante['Total'].'0000&fe='.substr($comprobante['Complemento']['TimbreFiscalDigital']['SelloCFD'], -8))) !!}">
+             src="data:image/svg+xml;base64,{{ base64_encode($qrCode) }}">
     </div>
 @endif
 </body>
