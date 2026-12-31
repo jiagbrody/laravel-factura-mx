@@ -13,6 +13,11 @@ All notable changes to `laravel-factura-mx` will be documented in this file.
 
 - Pest 5 (PHPUnit 13) en PHP 8.4+ con Laravel 13. En PHP 8.3 o Laravel 12 se sigue usando Pest 4,
   porque Pest 5 no los soporta.
+- Los tests de sellado usan el CSD de pruebas que cada quien descarga del SAT, sin depender del nombre
+  de los archivos; los pasos están en el README. El test de creación de un ingreso, que se saltaba y
+  había quedado obsoleto, se reescribió con la API actual y comprueba sello y totales.
+- Nueva carpeta `workbench/private/`, ignorada por git, para el CSD de pruebas y los accesos del PAC de
+  cada quien. `.gitignore` excluye además `.env` y los archivos de certificados y llaves.
 
 ## v3.0.0 - 2026-12-31
 

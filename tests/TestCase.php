@@ -39,5 +39,10 @@ class TestCase extends Orchestra
             'database' => ':memory:',
             'prefix' => '',
         ]);
+
+        // Carpeta local de cada quien, ignorada por git: ver workbench/private/README.md
+        $private = dirname(__DIR__).'/workbench/private';
+        $app['config']->set('jiagbrody-laravel-factura-mx.sat_files_path', $private.'/csd');
+        $app['config']->set('jiagbrody-laravel-factura-mx.sat_local_resource_path', $private.'/sat-resources');
     }
 }

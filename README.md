@@ -163,7 +163,17 @@ composer analyse   # PHPStan (larastan)
 composer format    # Pint
 ```
 
-Los tests que sellan un CFDI real se saltan si no encuentras el CSD de pruebas oficial del SAT (`EKU9003173C9`) en `sat_files_path` — ver `tests/Pest.php`. Los tests de contrato del PAC corren siempre: usan respuestas SOAP reales grabadas del demo de Finkok.
+Los tests de contrato del PAC corren siempre: usan respuestas SOAP reales grabadas del demo de Finkok.
+
+### CSD de pruebas del SAT
+
+Los tests que sellan un CFDI necesitan el CSD de pruebas del SAT (`EKU9003173C9`). No viene en el repositorio porque el SAT lo renueva; sin él, esos tests se saltan. Para activarlos:
+
+1. Descarga [Certificados_de_Prueba.zip](http://omawww.sat.gob.mx/tramitesyservicios/Paginas/documentos/Certificados_de_Prueba.zip) desde la [página de certificados de sello digital del SAT](http://omawww.sat.gob.mx/tramitesyservicios/Paginas/certificado_sello_digital.htm).
+2. Descomprímelo en `workbench/private/csd/`. No hace falta renombrar ni mover nada; si hay varios CSD, se usa el de vencimiento más lejano.
+3. Corre `composer test`. La primera vez necesita internet: descarga también los esquemas del SAT para validar el CFDI.
+
+Git ignora todo lo que pongas en [`workbench/private/`](workbench/private/README.md). Nunca uses aquí el CSD de un contribuyente real.
 
 ## Checklist para producción
 
