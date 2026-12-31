@@ -1,13 +1,18 @@
 # Path-based git attributes
 # https://www.kernel.org/pub/software/scm/git/docs/gitattributes.html
 
-# Ignore all test and documentation with "export-ignore".
+# Normaliza los finales de linea a LF en el repositorio Y en el working tree.
+# Sin esto, core.autocrlf=true deja CRLF en disco y cada "composer format"
+# (Pint escribe LF) marca ~120 archivos como modificados sin cambio real.
+* text=auto eol=lf
+
+# Excluye del tarball de Composer lo que solo sirve para desarrollar.
+# docs/ SI se distribuye: es documentacion para quien consume el paquete.
 /.github            export-ignore
 /.gitattributes     export-ignore
 /.gitignore         export-ignore
 /phpunit.xml.dist   export-ignore
 /art                export-ignore
-/docs               export-ignore
 /tests              export-ignore
 /workbench          export-ignore
 /.editorconfig      export-ignore

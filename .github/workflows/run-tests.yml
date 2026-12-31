@@ -2,20 +2,28 @@ name: run-tests
 
 on:
   push:
-    branches: [ main, development, v2 ]
+    branches: [ main ]
   pull_request:
 
 jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
-      fail-fast: true
+      # No cortar al primer fallo: si una combinacion truena queremos ver si
+      # las demas tambien, para distinguir "rompio Laravel 13" de "rompio todo".
+      fail-fast: false
       matrix:
-        # 8.4 es la versión del entorno de desarrollo real; 8.2/8.3 cubren el
-        # contrato público del paquete ("php": "^8.2" en composer.json).
-        php: [ 8.2, 8.3, 8.4 ]
+        # 8.3 es el minimo declarado en composer.json; 8.5 es la version mas
+        # reciente soportada. Laravel 13 exige PHP >= 8.3, por eso 8.2 quedo fuera.
+        php: [ '8.3', '8.4', '8.5' ]
+        laravel: [ '12.*', '13.*' ]
+        include:
+          - laravel: '12.*'
+            testbench: '10.*'
+          - laravel: '13.*'
+            testbench: '11.*'
 
-    name: PHP${{ matrix.php }}
+    name: PHP${{ matrix.php }} - Laravel${{ matrix.laravel }}
 
     steps:
       - name: Checkout code
@@ -34,7 +42,10 @@ jobs:
           echo "::add-matcher::${{ runner.tool_cache }}/phpunit.json"
 
       - name: Install dependencies
-        run: composer update --prefer-stable --prefer-dist --no-interaction
+        run: |
+          composer require --dev --no-interaction --no-update "laravel/framework:${{ matrix.laravel }}"
+          composer require --dev --no-interaction --no-update "orchestra/testbench:${{ matrix.testbench }}"
+          composer update --prefer-stable --prefer-dist --no-interaction
 
       # La suite es Pest (no phpunit directo). Los tests que requieren el CSD
       # de pruebas del SAT se saltan solos cuando los archivos no existen.
